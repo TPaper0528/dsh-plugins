@@ -164,7 +164,8 @@ window.__ModuleLoader__.load({
       }
     }
 
-    function buildTokens(seedHex, pureBlack) {
+    function buildTokens(seedHex, pureBlack, scheme) {
+      const light = scheme === 'light'
       const P = buildPalettes(seedHex)
       const p = P.p
       const s = P.s
@@ -174,23 +175,25 @@ window.__ModuleLoader__.load({
       const e = P.e
       const g = P.g
       const w = P.w
+      // 浅色/深色各用一套 Material 3 tone；深色为原配色。
+      const pick = (darkTone, lightTone) => (light ? lightTone : darkTone)
 
-      const primary = p(80)
-      const onPrimary = p(20)
-      const primaryContainer = p(30)
-      const secondary = s(80)
-      const tertiary = t(80)
-      const error = e(80)
-      const onSurface = n(90)
-      const onSurfaceVariant = nv(80)
-      const outline = nv(60)
-      const surface = pureBlack ? '#000000' : n(6)
-      const layer1 = pureBlack ? mix('#000000', n(10), 0.55) : n(10)
-      const layer2 = pureBlack ? mix('#000000', n(12), 0.72) : n(12)
-      const layer3 = pureBlack ? mix('#000000', n(17), 0.82) : n(17)
-      const layer4 = pureBlack ? mix('#000000', n(22), 0.88) : n(22)
-      const codeBlock = pureBlack ? mix('#000000', n(10), 0.4) : n(10)
-      const sidebar = pureBlack ? '#000000' : layer1
+      const primary = p(pick(80, 40))
+      const onPrimary = p(pick(20, 100))
+      const primaryContainer = p(pick(30, 90))
+      const secondary = s(pick(80, 40))
+      const tertiary = t(pick(80, 40))
+      const error = e(pick(80, 40))
+      const onSurface = n(pick(90, 10))
+      const onSurfaceVariant = nv(pick(80, 30))
+      const outline = nv(pick(60, 50))
+      const surface = light ? n(98) : (pureBlack ? '#000000' : n(6))
+      const layer1 = light ? n(96) : (pureBlack ? mix('#000000', n(10), 0.55) : n(10))
+      const layer2 = light ? n(94) : (pureBlack ? mix('#000000', n(12), 0.72) : n(12))
+      const layer3 = light ? n(92) : (pureBlack ? mix('#000000', n(17), 0.82) : n(17))
+      const layer4 = light ? n(90) : (pureBlack ? mix('#000000', n(22), 0.88) : n(22))
+      const codeBlock = light ? n(95) : (pureBlack ? mix('#000000', n(10), 0.4) : n(10))
+      const sidebar = light ? n(96) : (pureBlack ? '#000000' : layer1)
       const T = {}
       const put = (name, value) => { T[name] = value }
 
@@ -205,9 +208,9 @@ window.__ModuleLoader__.load({
       put('--dsw-alias-bg-layer-4', layer4)
       put('--dsw-alias-bg-l1', layer1)
       put('--dsw-alias-bg-l2', layer2)
-      put('--dsw-alias-bg-mask-1', 'rgba(0, 0, 0, 0.5)')
+      put('--dsw-alias-bg-mask-1', light ? 'rgba(0, 0, 0, 0.32)' : 'rgba(0, 0, 0, 0.5)')
       put('--dsw-alias-bg-mask-2', 'rgba(0, 0, 0, 0.2)')
-      put('--dsw-alias-bg-mask-3', 'rgba(0, 0, 0, 0.48)')
+      put('--dsw-alias-bg-mask-3', light ? 'rgba(0, 0, 0, 0.32)' : 'rgba(0, 0, 0, 0.48)')
       put('--dsw-alias-bg-mask-photo', 'rgba(0, 0, 0, 0.88)')
       put('--dsw-alias-bg-mask-drop', 'rgba(0, 0, 0, 0.72)')
       put('--dsw-alias-bg-module-platform', layer3)
@@ -228,7 +231,7 @@ window.__ModuleLoader__.load({
 
       // --- 品牌与按钮 ---
       put('--dsw-alias-brand-primary', primary)
-      put('--dsw-alias-brand-primary-invert', n(20))
+      put('--dsw-alias-brand-primary-invert', n(pick(20, 98)))
       put('--dsw-alias-brand-primary-new-colorprimary-new-color', primary)
       put('--dsw-alias-brand-text', primary)
       put('--dsw-alias-button-contrast-fill', primary)
@@ -237,15 +240,15 @@ window.__ModuleLoader__.load({
       put('--dsw-alias-button-floating-hover', layer4)
       put('--dsw-alias-button-ghost-active-border', outline)
       put('--dsw-alias-button-ghost-active-fill', primaryContainer)
-      put('--dsw-alias-button-ghost-active-hover', p(35))
+      put('--dsw-alias-button-ghost-active-hover', p(pick(35, 85)))
       put('--dsw-alias-button-info-fill', primary)
-      put('--dsw-alias-button-info-hover', p(90))
+      put('--dsw-alias-button-info-hover', p(pick(90, 30)))
       put('--dsw-alias-button-primary-dimmed', primaryContainer)
       put('--dsw-alias-button-primary-fill', primary)
-      put('--dsw-alias-button-primary-hover', p(90))
-      put('--dsw-alias-button-tool-bar-fill-invisible', rgba(n(20), 0.36))
-      put('--dsw-alias-button-tool-bar-fill', rgba(n(20), 0.55))
-      put('--dsw-alias-button-tool-bar-hover', rgba(n(20), 0.66))
+      put('--dsw-alias-button-primary-hover', p(pick(90, 30)))
+      put('--dsw-alias-button-tool-bar-fill-invisible', light ? rgba(n(40), 0.10) : rgba(n(20), 0.36))
+      put('--dsw-alias-button-tool-bar-fill', light ? rgba(n(40), 0.16) : rgba(n(20), 0.55))
+      put('--dsw-alias-button-tool-bar-hover', light ? rgba(n(40), 0.24) : rgba(n(20), 0.66))
 
       // --- 卡片 / 设置卡 ---
       put('--dsw-alias-card-fill', layer3)
@@ -256,19 +259,19 @@ window.__ModuleLoader__.load({
 
       // --- 图表 / 浮卡 ---
       put('--dsw-alias-chart-messages', primary)
-      put('--dsw-alias-chart-system', nv(70))
+      put('--dsw-alias-chart-system', nv(pick(70, 40)))
       put('--dsw-alias-chart-tools', tertiary)
       put('--dsw-alias-hovercard-bg', layer3)
-      put('--dsw-alias-hovercard-label-primary', n(100))
-      put('--dsw-alias-hovercard-label-secondary', nv(80))
-      put('--dsw-alias-hovercard-label-tertiary', nv(60))
+      put('--dsw-alias-hovercard-label-primary', n(pick(100, 10)))
+      put('--dsw-alias-hovercard-label-secondary', nv(pick(80, 30)))
+      put('--dsw-alias-hovercard-label-tertiary', nv(pick(60, 45)))
       put('--dsw-alias-hovercard-state-done', tertiary)
       put('--dsw-alias-hovercard-state-error', error)
 
       // --- 插画 ---
       put('--dsw-alias-illustration-background', layer2)
       put('--dsw-alias-illustration-backing', layer3)
-      put('--dsw-alias-illustration-detail', nv(60))
+      put('--dsw-alias-illustration-detail', nv(pick(60, 45)))
       put('--dsw-alias-illustration-inset', layer3)
       put('--dsw-alias-illustration-shadow', layer3)
       put('--dsw-alias-illustration-surface', layer4)
@@ -285,28 +288,28 @@ window.__ModuleLoader__.load({
 
       // --- JSON 树 ---
       put('--dsw-alias-json-tree-hover', rgba(onSurface, 0.05))
-      put('--dsw-alias-json-tree-icon', nv(60))
+      put('--dsw-alias-json-tree-icon', nv(pick(60, 45)))
       put('--dsw-alias-json-tree-keyword', tertiary)
       put('--dsw-alias-json-tree-number', primary)
       put('--dsw-alias-json-tree-property', secondary)
-      put('--dsw-alias-json-tree-punctuation', nv(80))
-      put('--dsw-alias-json-tree-string', w(78))
+      put('--dsw-alias-json-tree-punctuation', nv(pick(80, 40)))
+      put('--dsw-alias-json-tree-string', w(pick(78, 35)))
 
       // --- 文字 ---
       put('--dsw-alias-label-primary', onSurface)
-      put('--dsw-alias-label-primary-dimmed', n(85))
-      put('--dsw-alias-label-primary-bluish', p(90))
+      put('--dsw-alias-label-primary-dimmed', n(pick(85, 25)))
+      put('--dsw-alias-label-primary-bluish', p(pick(90, 30)))
       put('--dsw-alias-label-primary-foreground', onPrimary)
       put('--dsw-alias-label-primary-inverted', onPrimary)
       put('--dsw-alias-label-secondary', onSurfaceVariant)
-      put('--dsw-alias-label-tertiary', nv(70))
-      put('--dsw-alias-label-caption', nv(60))
+      put('--dsw-alias-label-tertiary', nv(pick(70, 40)))
+      put('--dsw-alias-label-caption', nv(pick(60, 45)))
       put('--dsw-alias-label-dimmed', rgba(onSurface, 0.38))
       put('--dsw-alias-label-shimmer', rgba(onSurface, 0.45))
       put('--dsw-alias-label-on-color', '#FFFFFF')
-      put('--dsw-alias-label-quaternary', nv(55))
+      put('--dsw-alias-label-quaternary', nv(pick(55, 45)))
       put('--dsw-alias-label-deep-diving', primary)
-      put('--dsw-alias-label-deep-diving-shimmer', p(90))
+      put('--dsw-alias-label-deep-diving-shimmer', p(pick(90, 30)))
       put('--dsw-alias-link', primary)
       put('--dsw-alias-menu-icon', onSurfaceVariant)
 
@@ -321,47 +324,47 @@ window.__ModuleLoader__.load({
       put('--dsw-alias-markdown-tag', layer3)
 
       // --- 滚动条 ---
-      put('--dsw-alias-scrollbar-bg-l1', nv(40))
-      put('--dsw-alias-scrollbar-bg-l2', nv(50))
-      put('--dsw-alias-scrollbar-hover-l1', nv(55))
-      put('--dsw-alias-scrollbar-hover-l2', nv(65))
+      put('--dsw-alias-scrollbar-bg-l1', nv(pick(40, 80)))
+      put('--dsw-alias-scrollbar-bg-l2', nv(pick(50, 70)))
+      put('--dsw-alias-scrollbar-hover-l1', nv(pick(55, 70)))
+      put('--dsw-alias-scrollbar-hover-l2', nv(pick(65, 60)))
 
       // --- 状态与差异 ---
       put('--dsw-alias-state-business-primary', primary)
       put('--dsw-alias-state-business-tertiary', primaryContainer)
-      put('--dsw-alias-code-diff-added', rgba(g(80), 0.16))
-      put('--dsw-alias-code-diff-deleted', rgba(error, 0.16))
-      put('--dsw-alias-file-diff-added-bg', mix(surface, g(30), 0.5))
-      put('--dsw-alias-file-diff-added-gutter', mix(surface, g(20), 0.58))
-      put('--dsw-alias-file-diff-added-marker', g(80))
-      put('--dsw-alias-file-diff-deleted-bg', mix(surface, e(30), 0.5))
-      put('--dsw-alias-file-diff-deleted-gutter', mix(surface, e(20), 0.58))
+      put('--dsw-alias-code-diff-added', rgba(g(pick(80, 38)), light ? 0.14 : 0.16))
+      put('--dsw-alias-code-diff-deleted', rgba(error, light ? 0.12 : 0.16))
+      put('--dsw-alias-file-diff-added-bg', mix(surface, g(pick(30, 90)), 0.5))
+      put('--dsw-alias-file-diff-added-gutter', mix(surface, g(pick(20, 85)), 0.58))
+      put('--dsw-alias-file-diff-added-marker', g(pick(80, 38)))
+      put('--dsw-alias-file-diff-deleted-bg', mix(surface, e(pick(30, 90)), 0.5))
+      put('--dsw-alias-file-diff-deleted-gutter', mix(surface, e(pick(20, 85)), 0.58))
       put('--dsw-alias-file-diff-deleted-marker', error)
       put('--dsw-alias-state-done-primary', tertiary)
       put('--dsw-alias-state-error-primary', error)
-      put('--dsw-alias-state-error-secondary', e(70))
-      put('--dsw-alias-state-idle-primary', nv(50))
-      put('--dsw-alias-state-success-primary', g(80))
-      put('--dsw-alias-state-success-secondary', g(70))
-      put('--dsw-alias-state-success-tertiary', g(30))
-      put('--dsw-alias-state-warn-label', w(85))
-      put('--dsw-alias-state-warn-primary', w(80))
-      put('--dsw-alias-state-warn-secondary', w(70))
-      put('--dsw-alias-state-warn-tertiary', w(30))
-      put('--dsw-alias-switch-thumb', nv(70))
+      put('--dsw-alias-state-error-secondary', e(pick(70, 45)))
+      put('--dsw-alias-state-idle-primary', nv(pick(50, 55)))
+      put('--dsw-alias-state-success-primary', g(pick(80, 38)))
+      put('--dsw-alias-state-success-secondary', g(pick(70, 45)))
+      put('--dsw-alias-state-success-tertiary', g(pick(30, 90)))
+      put('--dsw-alias-state-warn-label', w(pick(85, 35)))
+      put('--dsw-alias-state-warn-primary', w(pick(80, 40)))
+      put('--dsw-alias-state-warn-secondary', w(pick(70, 45)))
+      put('--dsw-alias-state-warn-tertiary', w(pick(30, 90)))
+      put('--dsw-alias-switch-thumb', nv(pick(70, 60)))
       put('--dsw-alias-toast-action', primary)
       put('--dsw-alias-toast-bg', layer3)
-      put('--dsw-alias-toast-label', n(100))
+      put('--dsw-alias-toast-label', n(pick(100, 10)))
       put('--dsw-alias-turn-trigger-bg', rgba(onSurface, 0.08))
       put('--dsw-alias-turn-trigger-bg-hover', rgba(onSurface, 0.14))
       put('--dsw-alias-tooltip-bg', layer3)
       put('--dsw-alias-tooltip-key-bg', layer4)
-      put('--dsw-alias-tooltip-label', n(100))
+      put('--dsw-alias-tooltip-label', n(pick(100, 10)))
       put('--dsw-alias-trajectory-accent', primary)
 
       // --- 组件专用 ---
       put('--dsw-specific-bubble', primaryContainer)
-      put('--dsw-specific-bubble-highlight', p(35))
+      put('--dsw-specific-bubble-highlight', p(pick(35, 85)))
       put('--dsw-specific-file-upload-track', 'rgba(0, 0, 0, 0.16)')
       put('--dsw-specific-guide-hero', layer3)
       put('--dsw-specific-sidebar-right-flash', primary)
@@ -372,8 +375,8 @@ window.__ModuleLoader__.load({
       put('--dsw-specific-menu', rgba(layer2, 0.78))
       put('--dsw-specific-selector', layer3)
       put('--dsw-specific-sidebar-fill', sidebar)
-      put('--dsw-specific-sidebar-nav-item-active-accent', s(30))
-      put('--dsw-specific-sidebar-nav-item-active', s(30))
+      put('--dsw-specific-sidebar-nav-item-active-accent', s(pick(30, 90)))
+      put('--dsw-specific-sidebar-nav-item-active', s(pick(30, 90)))
       put('--dsw-specific-tip', layer3)
       put('--dsw-specific-sidebar-glass-fill', rgba(layer2, 0.5))
       put('--dsw-specific-sidebar-glass-hover', rgba(onSurface, 0.12))
@@ -441,14 +444,18 @@ window.__ModuleLoader__.load({
     // ---------- 文案 ----------
     const zh = {
       nav: 'Material 3',
-      title: 'Material 3 深色主题',
-      subtitle: '把 DSH 的深色界面换成 Material 3 配色。只覆盖深色主题令牌；浅色模式与“跟随系统”的浅色分支保持原样。',
+      title: 'Material 3 主题',
+      subtitle: '把 DSH 的界面换成 Material 3 配色，支持浅色、深色与跟随系统。',
       enable: '启用 Material 3',
       enabled: '已启用',
       disabled: '已停用',
-      lightNote: '当前是浅色主题：M3 深色配色未生效，切到深色后自动套用。',
+      appearance: '外观模式',
+      appearanceHint: '选择浅色、深色或跟随系统；会同时切换 DSH 的外观设置，M3 色板随当前外观自动切换。',
+      modeLight: '浅色',
+      modeDark: '深色',
+      modeSystem: '跟随系统',
       presets: '预设种子色',
-      presetsHint: '深色系 M3 动态取色；点击即应用。',
+      presetsHint: 'M3 动态取色；点击即应用（浅色/深色各有对应色板）。',
       purple: '暮山紫',
       blue: '沧海蓝',
       green: '松间绿',
@@ -460,7 +467,7 @@ window.__ModuleLoader__.load({
       hexLabel: '十六进制颜色值',
       apply: '应用',
       pureBlack: '纯黑模式',
-      pureBlackHint: '最底层表面改为纯黑，卡片、浮层与侧栏保持轻微提亮以便分层。',
+      pureBlackHint: '深色模式下把最底层表面改为纯黑，卡片、浮层与侧栏保持轻微提亮以便分层。',
       reset: '恢复默认配色',
       resetHint: '恢复为 M3 默认深紫，并关闭纯黑模式。',
       invalidHex: '请输入 #RGB 或 #RRGGBB 形式的颜色值，例如 #6750A4。',
@@ -472,14 +479,18 @@ window.__ModuleLoader__.load({
     }
     const en = {
       nav: 'Material 3',
-      title: 'Material 3 dark theme',
-      subtitle: 'Applies a Material 3 palette to DSH dark mode. Only dark-theme tokens are overridden; light mode and the light branch of System stay as they are.',
+      title: 'Material 3 theme',
+      subtitle: 'Applies a Material 3 palette to DSH in light, dark or system mode.',
       enable: 'Enable Material 3',
       enabled: 'Enabled',
       disabled: 'Disabled',
-      lightNote: 'Light mode is active: the M3 dark palette is inactive and will apply automatically once the scheme is dark.',
+      appearance: 'Appearance mode',
+      appearanceHint: 'Choose Light, Dark or System. This also switches DSH\'s appearance setting; the M3 palette follows the active scheme automatically.',
+      modeLight: 'Light',
+      modeDark: 'Dark',
+      modeSystem: 'System',
       presets: 'Seed presets',
-      presetsHint: 'Deep-toned Material 3 dynamic colors; click to apply.',
+      presetsHint: 'Material 3 dynamic colors; click to apply (light and dark schemes get their own palette).',
       purple: 'Dusk Violet',
       blue: 'Deep Sea',
       green: 'Pine Mist',
@@ -491,7 +502,7 @@ window.__ModuleLoader__.load({
       hexLabel: 'Hex color value',
       apply: 'Apply',
       pureBlack: 'Pure black mode',
-      pureBlackHint: 'Makes the base surface pure black while cards, overlays and the sidebar stay slightly lifted.',
+      pureBlackHint: 'In dark mode, makes the base surface pure black while cards, overlays and the sidebar stay slightly lifted.',
       reset: 'Reset palette',
       resetHint: 'Restores the default M3 purple and turns off pure black.',
       invalidHex: 'Enter a color as #RGB or #RRGGBB, for example #6750A4.',
@@ -541,6 +552,14 @@ window.__ModuleLoader__.load({
 .m3p-preset:active{transform:scale(.985)}
 .m3p-preset[aria-pressed="true"]{border-color:var(--dsw-alias-brand-primary); box-shadow:inset 0 0 0 1px var(--dsw-alias-brand-primary)}
 .m3p-preset:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary); outline-offset:2px}
+.m3p-modes{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap}
+.m3p-mode{display:inline-flex; align-items:center; justify-content:center; height:38px; padding:0 20px; border-radius:999px;
+  border:1px solid var(--dsw-alias-border-l2); background:transparent; color:var(--dsw-alias-label-primary); font:inherit; font-size:13px; font-weight:600;
+  cursor:pointer; transition:background-color .2s ease, color .2s ease, border-color .2s ease, transform .16s ease}
+.m3p-mode:hover{background:var(--dsw-alias-bg-layer-3)}
+.m3p-mode:active{transform:scale(.97)}
+.m3p-mode[aria-pressed="true"]{background:var(--dsw-alias-button-primary-fill); color:var(--dsw-alias-label-primary-foreground); border-color:transparent}
+.m3p-mode:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary); outline-offset:2px}
 .m3p-swatch{width:30px; height:30px; flex:none; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18), 0 1px 2px rgba(0,0,0,.35)}
 .m3p-custom{display:flex; align-items:center; gap:10px; margin-top:14px; flex-wrap:wrap}
 .m3p-color-input{width:46px; height:42px; padding:3px; border-radius:var(--dsw-radius-md); border:1px solid var(--dsw-alias-border-l2);
@@ -1057,12 +1076,6 @@ html[data-dsh-m3="1"][data-dsh-m3-sidebar="1"] [data-shortcut-modal="settings"] 
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--m3sb-primary) 55%, transparent);
 }
 
-/* ---------- 外观：只要“深色 / 跟随系统”，隐藏“浅色”选项 ----------
- * 只在 M3 深色生效时隐藏；若“跟随系统”把界面切到浅色导致 M3 未生效，
- * 这个选项会回来，方便随时切回深色。 */
-html[data-dsh-m3="1"] [data-shortcut-modal="settings"] button[aria-pressed]:has(use[href*="light-outline"]){
-  display: none !important;
-}
 
 /* ---------- 侧栏弹出菜单（左下角账号菜单 + 面板入口“更多”菜单）浮层：入场（CSS）+ 出场（JS 残影克隆） ---------- */
 @keyframes m3sb-menu-in{
@@ -1229,7 +1242,9 @@ html[data-dsh-m3="1"] [data-text-interaction-source] button:has(> img){
       useEffect(() => { setDraft(snap.state.seed) }, [snap.state.seed])
       const state = snap.state
       const scheme = snap.scheme
-      const active = state.enabled && scheme === 'dark'
+      const preference = snap.preference || 'system'
+      const light = scheme === 'light'
+      const active = state.enabled
 
       const applySeed = (raw) => {
         const hex = normalizeHex(raw)
@@ -1264,7 +1279,18 @@ html[data-dsh-m3="1"] [data-text-interaction-source] button:has(> img){
               }, h('span', { className: 'm3p-switch-knob', 'aria-hidden': true })),
             ),
           ),
-          state.enabled && scheme !== 'dark' ? h('p', { className: 'm3p-note' }, t('lightNote')) : null,
+          h('div', { className: 'm3p-card' },
+            h('h2', { className: 'm3p-card-title' }, t('appearance')),
+            h('p', { className: 'm3p-card-hint' }, t('appearanceHint')),
+            h('div', { className: 'm3p-modes', role: 'group', 'aria-label': t('appearance') },
+              [['light', t('modeLight')], ['dark', t('modeDark')], ['system', t('modeSystem')]].map(([id, label]) =>
+                h('button', {
+                  key: id, type: 'button', className: 'm3p-mode', 'aria-pressed': preference === id,
+                  onClick: () => controller.setMode(id),
+                }, label),
+              ),
+            ),
+          ),
           h('div', { className: 'm3p-card' },
             h('h2', { className: 'm3p-card-title' }, t('presets')),
             h('p', { className: 'm3p-card-hint' }, t('presetsHint')),
@@ -1276,7 +1302,7 @@ html[data-dsh-m3="1"] [data-text-interaction-source] button:has(> img){
                   key: preset.id, type: 'button', className: 'm3p-preset', 'aria-pressed': selected,
                   onClick: () => { setError(''); setDraft(preset.hex); controller.update({ seed: preset.hex }) },
                 },
-                  h('span', { className: 'm3p-swatch', style: { backgroundColor: P.p(80) }, 'aria-hidden': true }),
+                  h('span', { className: 'm3p-swatch', style: { backgroundColor: P.p(light ? 40 : 80) }, 'aria-hidden': true }),
                   h('span', null, t(preset.id)),
                 )
               }),
@@ -1339,7 +1365,11 @@ html[data-dsh-m3="1"] [data-text-interaction-source] button:has(> img){
             h('p', { className: 'm3p-card-hint' }, t('currentSeed') + ': ' + state.seed),
             (() => {
               const P = buildPalettes(state.seed)
-              const chips = [
+              const chips = light ? [
+                ['primary', P.p(40)], ['primaryContainer', P.p(90)], ['surface', P.n(98)],
+                ['surfaceHigh', P.n(92)], ['secondary', P.s(40)], ['tertiary', P.t(40)],
+                ['error', P.e(40)], ['onSurface', P.n(10)],
+              ] : [
                 ['primary', P.p(80)], ['primaryContainer', P.p(30)], ['surface', P.n(6)],
                 ['surfaceHigh', P.n(17)], ['secondary', P.s(80)], ['tertiary', P.t(80)],
                 ['error', P.e(80)], ['onSurface', P.n(90)],
@@ -1351,7 +1381,7 @@ html[data-dsh-m3="1"] [data-text-interaction-source] button:has(> img){
                 )))
             })(),
           ),
-          h('p', { className: 'm3p-footer' }, 'dsh-material3-theme · Material 3 dark'),
+          h('p', { className: 'm3p-footer' }, 'dsh-material3-theme · Material 3'),
         ),
       )
     }
@@ -1374,6 +1404,7 @@ html[data-dsh-m3="1"] [data-text-interaction-source] button:has(> img){
       let layerDispose = null
       let layerKey = ''
       let scheme = 'dark'
+      let preference = 'system'
       let disposed = false
       let syncing = false
       let pendingSync = false
@@ -1405,12 +1436,12 @@ html[data-dsh-m3="1"] [data-text-interaction-source] button:has(> img){
       }
 
       function applyLayer() {
-        if (scheme !== 'dark') { removeLayer(); return }
         const key = state.seed + '|' + (state.pureBlack ? '1' : '0')
         if (layerDispose && layerKey === key) return
-        const tokens = buildTokens(state.seed, state.pureBlack)
+        const lightTokens = buildTokens(state.seed, false, 'light')
+        const darkTokens = buildTokens(state.seed, state.pureBlack, 'dark')
         const pairs = {}
-        for (const name of Object.keys(tokens)) pairs[name] = { light: tokens[name], dark: tokens[name] }
+        for (const name of Object.keys(darkTokens)) pairs[name] = { light: lightTokens[name], dark: darkTokens[name] }
         removeLayer()
         try {
           layerDispose = theme.overrideTokens(LAYER_SOURCE, pairs)
@@ -1423,17 +1454,20 @@ html[data-dsh-m3="1"] [data-text-interaction-source] button:has(> img){
       function syncNow() {
         const snap = theme.getTheme()
         scheme = snap.active && snap.active.colorScheme === 'dark' ? 'dark' : 'light'
-        if (state.enabled && scheme === 'dark') {
+        preference = snap.preference || 'system'
+        if (state.enabled) {
           applyLayer()
           document.documentElement.setAttribute('data-dsh-m3', '1')
+          document.documentElement.setAttribute('data-dsh-m3-scheme', scheme)
           if (state.sidebar !== false) document.documentElement.setAttribute('data-dsh-m3-sidebar', '1')
           else document.documentElement.removeAttribute('data-dsh-m3-sidebar')
         } else {
           removeLayer()
           document.documentElement.removeAttribute('data-dsh-m3')
+          document.documentElement.removeAttribute('data-dsh-m3-scheme')
           document.documentElement.removeAttribute('data-dsh-m3-sidebar')
         }
-        if (!(state.enabled && scheme === 'dark' && state.sidebar !== false)) clearMenuGhost()
+        if (!(state.enabled && state.sidebar !== false)) clearMenuGhost()
         notify()
       }
 
@@ -1461,14 +1495,14 @@ html[data-dsh-m3="1"] [data-text-interaction-source] button:has(> img){
       }
 
       controller = {
-        snapshot: () => ({ state: { ...state }, scheme }),
+        snapshot: () => ({ state: { ...state }, scheme, preference }),
         subscribe: (fn) => { listeners.add(fn); return () => { listeners.delete(fn) } },
         update,
-        setEnabled: (value) => {
-          update({ enabled: !!value })
-          if (value && theme.getTheme().active.colorScheme !== 'dark') {
-            try { theme.setTheme('dark') } catch { /* ignore */ }
-          }
+        setEnabled: (value) => { update({ enabled: !!value }) },
+        setMode: (mode) => {
+          if (mode !== 'light' && mode !== 'dark' && mode !== 'system') return
+          try { theme.setTheme(mode) } catch { /* ignore */ }
+          sync()
         },
       }
 
@@ -1481,7 +1515,7 @@ html[data-dsh-m3="1"] [data-text-interaction-source] button:has(> img){
       // 之后列表增删、工作区展开、会话切换、面板切换都不再重播入场动画。
       function armEntryOnce() {
         if (disposed) return
-        if (!state.enabled || scheme !== 'dark' || state.sidebar === false) return
+        if (!state.enabled || state.sidebar === false) return
         if (!document.querySelector('[data-sidebar-scrollport]')) {
           if (entryTries++ < 80) entryTimer = setTimeout(armEntryOnce, 50)
           return
@@ -1530,7 +1564,7 @@ html[data-dsh-m3="1"] [data-text-interaction-source] button:has(> img){
         }
         const spawnGhost = (menu) => {
           if (disposed) return
-          if (!state.enabled || scheme !== 'dark' || state.sidebar === false) return
+          if (!state.enabled || state.sidebar === false) return
           if (reducedMotion()) return
           dropGhost()
           const clone = menu.cloneNode(true)
@@ -1550,7 +1584,7 @@ html[data-dsh-m3="1"] [data-text-interaction-source] button:has(> img){
         }
         const spawnDialogGhost = (overlay) => {
           if (disposed) return
-          if (!state.enabled || scheme !== 'dark' || state.sidebar === false) return
+          if (!state.enabled || state.sidebar === false) return
           if (reducedMotion()) return
           dropDialogGhost()
           const clone = overlay.cloneNode(true)
@@ -1596,6 +1630,7 @@ html[data-dsh-m3="1"] [data-text-interaction-source] button:has(> img){
         if (entryTimer) clearTimeout(entryTimer)
         clearOwnLayer()
         document.documentElement.removeAttribute('data-dsh-m3')
+        document.documentElement.removeAttribute('data-dsh-m3-scheme')
         document.documentElement.removeAttribute('data-dsh-m3-sidebar')
         document.documentElement.removeAttribute('data-dsh-m3-enter')
         listeners.clear()

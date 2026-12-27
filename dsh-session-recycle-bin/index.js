@@ -368,7 +368,14 @@ export function apply(ctx) {
   function workspaceTitleByPath() {
     const map = new Map()
     for (const entity of registry.list()) {
-      map.set(path.resolve(entity.path).toLowerCase(), entity.title)
+      let dir
+      try {
+        if (typeof entity.path === 'string') dir = entity.path
+        else if (registry.environments && typeof registry.environments.mainDirectory === 'function' && entity.defaultEnvironmentId) {
+          dir = registry.environments.mainDirectory(entity.defaultEnvironmentId)
+        }
+      } catch { /* 读取目录失败时退回 cwd basename */ }
+      if (typeof dir === 'string' && dir !== '') map.set(path.resolve(dir).toLowerCase(), entity.title)
     }
     return map
   }
