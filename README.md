@@ -20,10 +20,10 @@ DSH 的插件安装入口是“本地目录”：
 
 1. 下载本仓库（`Code → Download ZIP` 后解压，或 `git clone https://github.com/TPaper0528/dsh-plugins.git`）。
 2. 打开 DSH 左侧的 **插件 → 添加插件**。
-3. 输入**要安装的那个插件子目录**的绝对路径，例如：
-   - `F:\dsh-plugins\dsh-session-recycle-bin`
-   - `F:\dsh-plugins\dsh-sidebar-panel-order`
-   - `F:\dsh-plugins\dsh-material3-theme`
+3. 输入**要安装的那个插件子目录**的绝对路径（替换成您自己的实际解压位置），例如：
+   - `C:\path\to\dsh-plugins\dsh-session-recycle-bin`
+   - `C:\path\to\dsh-plugins\dsh-sidebar-panel-order`
+   - `C:\path\to\dsh-plugins\dsh-material3-theme`
 4. 点击“安装”，等待显示“已安装”，再点“立即启用”。
 
 升级：`git pull` 后在插件页把对应插件关闭再开启（或直接重新添加），客户端代码改动可按 `Ctrl+R` 重新载入页面。

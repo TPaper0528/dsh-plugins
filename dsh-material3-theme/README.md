@@ -23,7 +23,7 @@
 
 - 通过 `ctx.theme.overrideTokens('dsh-material3-theme', …)` 叠加主题令牌层（约 180 个 `--dsw-alias-*` / `--dsw-specific-*` 令牌 + 圆角、阴影、过渡），不改 DSH 的持久化主题偏好；停用/卸载/切到浅色时移除该层。
 - 色板由种子经 OKLCH 色调映射生成（主色 tone 80、容器 tone 30、表面 tone 6/10/12/17/22、错误/成功/警告固定语义色）。不是完整的 HCT 实现，个别色与官方 Material Color Utilities 可能有轻微差异。
-- 不替换图标、字体。侧栏造型（阶段 A）以 `html[data-dsh-m3="1"][data-dsh-m3-sidebar="1"]` 下的 CSS 覆盖实现，选择器只依赖 `[data-slot="sidebar"] nav > div > button:first-child` 与 `[data-slot="sidebar.panellist.actions"]`（更多菜单）这类稳定锚点，不依赖 CSS Modules 哈希类名；其余区域（会话列表、设置页等）目前仍是令牌级换肤，组件级造型覆盖留待后续阶段。第三方面板只跟随令牌配色。
+- 不替换图标、字体。侧栏造型以 `html[data-dsh-m3="1"][data-dsh-m3-sidebar="1"]` 下的 CSS 覆盖实现，选择器基于 `data-slot`、`data-row-key`、`data-shortcut-modal`、`aria-*` 等稳定锚点与 DOM 结构，不依赖 CSS Modules 哈希类名；覆盖范围包括面板入口与“更多”菜单、新建会话行、工作区/会话列表、底部设置入口、设置弹窗，以及账号菜单/“更多”菜单/设置弹窗的入场与出场动画。第三方面板只跟随令牌配色。
 - 大块内容区圆角修正：技能市场（SkillPie）把 `--dsw-radius-sm/md` 用于大容器（`.dsh-skillpie-doc` 的 SKILL.md 文本区、`.dsh-skillpie-textarea`、`.dsh-skillpie-tier`、`.dsh-skillpie-strip`、`.dsh-skillpie-buy-card`），999px 胶囊会让它们变成椭圆并影响可读性；主题在 `html[data-dsh-m3="1"]` 下把这些容器的圆角固定为 16px。
 - 对话内 Markdown 图片：`[data-text-interaction-source] img` 与 `[data-text-interaction-source] button:has(> img)` 原本用 `--dsw-radius-md/sm`（999px），缩略图会被裁成椭圆；主题下同样固定为 16px（头像等其它图片不受影响）。
 - 侧栏造型的按压态排除了 `html.dsh-spo-dragging`（侧栏排序插件的拖拽进行中），避免按住拖动手柄时触发行的按压缩放。

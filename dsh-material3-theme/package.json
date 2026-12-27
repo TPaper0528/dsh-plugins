@@ -8,7 +8,7 @@
     "directory": "dsh-material3-theme"
   },
   "homepage": "https://github.com/TPaper0528/dsh-plugins#readme",
-  "description": "Material 3 深色主题：深色系 M3 色板预设、十六进制/系统选色器、纯黑模式；仅覆盖深色主题的令牌，可一键停用。",
+  "description": "Material 3 深色主题 + 侧栏 M3 Expressive 造型：六预设种子色、自定义选色器、纯黑模式；侧栏入口/会话列表/设置弹窗样式与弹层动画，可一键停用。",
   "type": "module",
   "main": "./index.js",
   "exports": {
