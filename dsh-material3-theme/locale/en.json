@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Material 3 Dark Theme",
-    "description": "Restyles DSH's dark UI with a Material 3 palette: six deep seed colors (purple, blue, green, gray, cyan, orange), a hex input plus system color picker, a pure-black mode, and M3 corner radii; plus a separately switchable Material 3 sidebar styling covering panel entries and the More menu, the session list, and the settings dialog, with enter/exit animations. Only dark-theme tokens are overridden; light mode stays untouched and the theme can be disabled at any time."
+    "title": "Material 3 Theme",
+    "description": "Restyles DSH with a Material 3 palette: Light / Dark / System appearance modes, six seed presets, a hex input plus system color picker, a pure-black mode (dark only), and M3 corner radii; plus a separately switchable Material 3 sidebar styling covering panel entries and the More menu, the session list, and the settings dialog, with enter/exit animations. Can be disabled at any time."
   }
 }
