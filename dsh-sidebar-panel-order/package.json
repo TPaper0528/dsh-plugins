@@ -1,0 +1,39 @@
+{
+  "name": "dsh-sidebar-panel-order",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TPaper0528/dsh-plugins.git",
+    "directory": "dsh-sidebar-panel-order"
+  },
+  "homepage": "https://github.com/TPaper0528/dsh-plugins#readme",
+  "description": "侧栏排序：悬停在左侧面板入口上拖动“三条杠”手柄，即可调整插件、插件市场、技能等入口的上下顺序。",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md"
+  ],
+  "icon": "./icon.svg",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}

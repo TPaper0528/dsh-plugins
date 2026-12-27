@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Material 3 Dark Theme",
+    "description": "Restyles DSH's dark UI with a Material 3 palette: six deep seed colors (purple, blue, green, gray, cyan, orange), a hex input plus system color picker, a pure-black mode, and medium M3 corner radii; plus a separately switchable Material 3 sidebar styling (pill indicators, state layers and spring motion for the panel entries and More menu). Only dark-theme tokens are overridden; light mode stays untouched and the theme can be disabled at any time."
+  }
+}

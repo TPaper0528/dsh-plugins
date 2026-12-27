@@ -1,0 +1,4 @@
+# Material 3 深色主题插件：Host 行仅占位；功能全部在 Client 半（client.js）。
+- insert:
+    - id: material3-theme
+      name: 'dsh-material3-theme'

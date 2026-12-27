@@ -1,0 +1,4 @@
+# 回收站插件：在 profile 中插入 Host 插件行；Client 半由包的 dsh.client 声明加载。
+- insert:
+    - id: session-recycle-bin
+      name: 'dsh-session-recycle-bin'

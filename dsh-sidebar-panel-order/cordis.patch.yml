@@ -1,0 +1,4 @@
+# 侧栏排序插件：Host 行仅占位；功能全部在 Client 半（client.js）。
+- insert:
+    - id: sidebar-panel-order
+      name: 'dsh-sidebar-panel-order'

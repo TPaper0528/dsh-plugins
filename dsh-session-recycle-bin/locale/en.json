@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Recycle bin",
+    "description": "A sidebar Recycle bin window for archived sessions: newest first by last-modified time, hover to unarchive or delete, and automatic move to the Windows Recycle Bin once the retention period (7 / 14 / 30 days) ends."
+  },
+  "nav": "Recycle bin"
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sidebar order",
+    "description": "Hover a left-sidebar panel entry (Plugins, Plugin market, Skills, Schedules, Skill market, Purge, Recycle bin) to reveal a three-bar drag handle; drag it up or down to reorder entries. The More button stays last and cannot be dragged, newly installed entries are placed above More, and the order is saved on this machine across reloads and restarts."
+  }
+}
